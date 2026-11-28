@@ -1,0 +1,28 @@
+INFILTRADO · SENSIBILIDAD PROHIBIDA
+
+ABRIR EN VISUAL STUDIO CODE:
+1. Descomprime el ZIP.
+2. Abre la carpeta sensi_de_infiltrado en Visual Studio Code.
+3. Abre index.html en el navegador o usa Live Server.
+
+PERSONALIZACIÓN:
+- assets/logo.png: logo original proporcionado por el usuario.
+- assets/banner.png: banner original de referencia.
+- index.html: página, diseño, animaciones y generador.
+
+CANALES:
+Instagram: https://www.instagram.com/victor_ovalle0?evlk=bnk0ejR6NDFpZmg0
+YouTube: https://youtube.com/@infiltrado.x?si=yQg83cg9YKx3dhab
+
+AVISOS:
+El generador solo se desbloquea cuando la persona toca SEGUIR y SUSCRIBIR, sale a las otras pestañas/apps y vuelve a la página. Un sitio web estático no puede comprobar con certeza que realmente siguió: para eso haría falta un servidor con inicio de sesión (YouTube sí lo permite; Instagram no deja verificarlo).
+Los valores de sensibilidad son recomendaciones iniciales, no valores oficiales ni garantía de rendimiento.
+Cada vez que se genera sale una variante distinta (perfil + pequeñas variaciones).
+El DPI corresponde a 'Ancho mínimo' en Opciones de desarrollador de Android (no aplica en iPhone). Se calcula con un ancho de pantalla estándar de 1080 px. Anota tu valor original antes de cambiarlo.
+El tamaño, la opacidad y la disposición del botón de disparo son recomendaciones iniciales: ajústalas en el campo de entrenamiento.
+
+TUTORIALES POR DISPOSITIVO:
+- Los tutoriales se leen de tutoriales.js (los 3 que trae son ejemplos que puedes editar o borrar).
+- Para añadir o editar: abre la página con #editor al final de la dirección (ej. .../index.html#editor) o toca 5 veces seguidas el logo del encabezado.
+- Lo que guardes en el editor solo se ve en tu navegador. Para publicarlo: EXPORTAR -> reemplaza tutoriales.js en la carpeta -> RESTABLECER.
+- Cada tutorial puede llevar un enlace de video (YouTube muestra miniatura).
