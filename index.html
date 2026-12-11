@@ -481,6 +481,8 @@ function generatePC(isVariant){
   `Mouse (${dpi} DPI): desactiva «Mejorar la precisión del puntero» en Windows > Mouse.`,
   `FPS (${fps} FPS): mantén la tasa de cuadros estable para que el desplazamiento vertical (Y) sea consistente.`
  ].map(x=>`<li>${x}</li>`).join('');
+ document.getElementById('platTitle').style.display='block';
+ document.getElementById('plat').style.display='block';
  document.getElementById('platTitle').textContent='CÓMO APLICAR ESTOS AJUSTES EN PC / EMULADOR';
  document.getElementById('plat').innerHTML=[
   '1. Abre Free Fire en tu emulador > Ajustes > Sensibilidad y coloca los 6 valores generados.',
@@ -511,15 +513,9 @@ function generate(isVariant){
  const fl=(r.dpi?feat[r.d]||feat.other:feat.ios).slice();if(r.dpi)fl.push(androidExtra);
  document.getElementById('feat').innerHTML=fl.map(x=>`<li>${x}</li>`).join('');
  const ios=isIOS(r.d),fireTxt=r.size+'%'+(f2()>=3?' (izquierdo '+r.sizeL+'%)':'');
- const plat=[
-  'Free Fire > Ajustes > Sensibilidad: escribe los 6 valores de arriba (General, punto rojo, 2x, 4x, AWM y mira libre).',
-  ios?'Zoom de pantalla (el equivalente al DPI): Ajustes > Pantalla y brillo > Zoom de pantalla, si tu modelo lo trae. Elige '+r.zoom+'.':'DPI: Opciones de desarrollador > «Ancho mínimo». Escribe '+Math.round(r.w*160/r.dpi)+' dp (equivale a '+r.dpi+' DPI). Anota antes tu valor original.',
-  'Botón de disparo: Free Fire > Ajustes > Controles > Personalizar (el nombre del menú puede variar). Tamaño '+fireTxt+' y opacidad '+r.opacity+'%.',
-  ios?'iPhone no permite cambiar el DPI ni tiene Opciones de desarrollador, así que el ajuste fino se hace con la sensibilidad, el zoom y el botón de disparo.':'Android te da más control que iPhone: DPI, escala de animación y el modo juego del fabricante. Aprovéchalos.',
-  'Pruébalo en el campo de entrenamiento y mueve solo 2 o 3 puntos a la vez si algo no se siente bien.'
- ];
- document.getElementById('platTitle').textContent=ios?'CÓMO APLICAR ESTOS AJUSTES EN IPHONE':'CÓMO APLICAR ESTOS AJUSTES EN ANDROID';
- document.getElementById('plat').innerHTML=plat.map((x,i)=>`<li>${i+1}. ${x}</li>`).join('');
+ document.getElementById('platTitle').style.display='none';
+ document.getElementById('plat').style.display='none';
+ document.getElementById('plat').innerHTML='';
  const touch=ios?[
   'Quita el protector de pantalla grueso o cámbialo por uno fino: es lo que más le quita respuesta al toque.',
   'Modo bajo consumo: DESACTIVADO mientras juegas, porque limita el rendimiento.',
