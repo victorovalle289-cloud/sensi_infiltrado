@@ -54,7 +54,7 @@ header{min-height:76px;padding:env(safe-area-inset-top) max(72px,calc(6% + env(s
 .brand{display:flex;align-items:center;gap:12px;font:900 18px Orbitron;letter-spacing:1.5px;min-height:44px}.brand img{width:43px;height:43px;border-radius:50%;object-fit:cover;border:2px solid var(--red);box-shadow:0 0 18px var(--redglow)}.brand-t{line-height:1.15;font-family:'Nosifer',Orbitron,sans-serif;font-weight:400;font-size:15px;color:#c1121f;text-shadow:0 0 10px rgba(193,18,31,.55);letter-spacing:1px}.brand-t span{display:block!important;font:800 9px Orbitron;letter-spacing:3px;color:#b4babf;text-shadow:none;margin-top:4px}
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font:800 12px Orbitron;color:#d3d6da;text-decoration:none;letter-spacing:1.5px;transition:.2s;position:relative;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 6px}nav a:after{content:"";position:absolute;left:6px;right:6px;bottom:6px;height:2px;width:0;background:var(--red);box-shadow:0 0 10px var(--red);transition:width .25s}nav a:hover{color:#fff;text-shadow:0 0 12px var(--red)}nav a:hover:after{width:calc(100% - 12px)}
 .hero{max-width:1160px;margin:38px auto 0;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left));text-align:center;animation:rise .9s ease both}
-.glass-hero{position:relative;display:block;width:100%;max-width:1160px;margin:0 auto 12px;height:clamp(120px,22vw,235px);border-radius:28px;padding:5px;overflow:hidden;isolation:isolate;transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.65),0 0 24px rgba(193,18,31,.25);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:heroBreathe 7s ease-in-out infinite}
+.glass-hero{position:relative;display:block;width:100%;max-width:1160px;margin:0 auto 12px;height:clamp(120px,22vw,235px);border-radius:28px;padding:5px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.65),0 0 24px rgba(193,18,31,.25);cursor:pointer;-webkit-tap-highlight-color:transparent}
 @supports not (backdrop-filter:blur(1px)){.glass-hero{background:rgba(20,20,24,.55)}}
 .glass-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 38%,transparent 65%);pointer-events:none;z-index:2}
 .glass-hero::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-140%) skewX(-20deg);pointer-events:none;z-index:3;animation:heroSweep 6s ease-in-out infinite}
@@ -129,7 +129,8 @@ button,a,select{touch-action:manipulation}
 @media(max-width:650px){
 .card,.glass-hero,.glass-banner,.result,.field select{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(14,14,18,.92)!important}
 .music-dock,header{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
-.bats-bg{display:none!important}
+.bats-bg,body:after{display:none!important}
+.glass-banner img{mix-blend-mode:normal!important}
 header{height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:calc(10px + env(safe-area-inset-top)) calc(62px + env(safe-area-inset-right)) 6px calc(12px + env(safe-area-inset-left))}
 .brand{min-width:0}.brand img{width:36px;height:36px}.brand-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.brand-t span{font-size:8px;letter-spacing:1.8px}
 nav{width:100%;justify-content:space-between;gap:2px;flex-wrap:wrap}
@@ -172,7 +173,8 @@ nav a{font-size:9px;padding:6px 2px}
 @media(min-width:1441px){
 .hero{max-width:1240px}main{max-width:1120px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg{display:none!important}.glass-banner .ripple,.glass-hero .ripple{display:none!important}.glass-hero{animation:none!important}.glass-hero::after{display:none!important}.logo-wrap .ring-spin,.logo-wrap .ring-orbit{animation:none!important}.intro-brand,.intro-slogan,.intro-sub{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg,body:after{display:none!important}
+.glass-banner img{mix-blend-mode:normal!important}.glass-banner .ripple,.glass-hero .ripple{display:none!important}.glass-hero{animation:none!important}.glass-hero::after{display:none!important}.logo-wrap .ring-spin,.logo-wrap .ring-orbit{animation:none!important}.intro-brand,.intro-slogan,.intro-sub{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
