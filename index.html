@@ -130,9 +130,10 @@ header{height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:cal
 .brand{min-width:0}.brand img{width:36px;height:36px}.brand-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.brand-t span{font-size:8px;letter-spacing:1.8px}
 nav{width:100%;justify-content:space-between;gap:2px;flex-wrap:wrap}
 nav a{flex:1 1 auto;font-size:10px;letter-spacing:.4px;padding:6px 4px;min-height:44px;min-width:44px}
-.music-dock{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));padding:4px 6px;gap:4px}
-.sound-btn{width:34px;height:34px}
-.track-btn{height:30px;padding:0 8px;font-size:8px}
+.music-dock{top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));padding:3px 5px;gap:3px;max-width:calc(100vw - 16px)}
+.sound-btn{width:30px;height:30px}
+.sound-btn svg{width:14px;height:14px}
+.track-btn{height:26px;padding:0 7px;font-size:7.5px;letter-spacing:.6px;max-width:112px;overflow:hidden;text-overflow:ellipsis}
 .hero{padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));margin-top:26px}
 .glass-hero{border-radius:22px;padding:4px}.glass-hero-inner{border-radius:18px}
 .logo-wrap{width:135px;height:135px}.intro{font-size:16px;margin:12px auto 18px}
@@ -370,7 +371,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
  }
  document.querySelectorAll('.glass-banner, .primary, .secondary, .vbtn, nav a, .field select, .sound-btn, .track-btn').forEach(el=>{
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')playSfx('hover')},{passive:true});
-  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')playSfx(el.id==='generate'?'power':'tap')},{passive:true});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||el.matches('.glass-banner[data-ch]'))playSfx(el.id==='generate'?'power':'tap')},{passive:true});
  });
  const genBtn=document.getElementById('generate');
  if(genBtn)genBtn.addEventListener('click',()=>{if(!genBtn.disabled)playSfx('power')});
@@ -549,56 +550,17 @@ function generate(isVariant){
  document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function f2(){return +document.getElementById('fingers').value}
-/* ---------- DESBLOQUEO POR 3 CANALES (SESIÓN + TIEMPO REAL) ---------- */
+/* ---------- CANALES SOCIALES Y DESBLOQUEO ---------- */
 (()=>{
- const channels={ig:false,yt:false,tt:false};
- const MIN_AWAY_MS=4000;
- let pending=null;
- const labels={ig:'Instagram',yt:'YouTube',tt:'TikTok'};
- function updateChannelsUI(customMsg){
-  const count=(channels.ig?1:0)+(channels.yt?1:0)+(channels.tt?1:0),unlocked=count===3;
-  const prog=document.getElementById('gateProgress'),fc=document.getElementById('formCard'),lb=document.getElementById('lockBanner');
-  document.querySelectorAll('.glass-banner[data-ch]').forEach(el=>el.classList.toggle('done',!!channels[el.dataset.ch]));
-  if(prog){
-   prog.classList.toggle('done',unlocked);
-   prog.textContent=customMsg||(unlocked?'✓ 3/3 canales visitados · Generador desbloqueado':`Visita y sigue los 3 canales para desbloquear (${count}/3)`);
-  }
-  if(fc){
-   fc.classList.toggle('locked',!unlocked);
-   fc.setAttribute('aria-disabled',unlocked?'false':'true');
-   fc.querySelectorAll('select, #generate').forEach(el=>{
-    el.disabled=!unlocked;
-    el.setAttribute('aria-disabled',unlocked?'false':'true');
-   });
-  }
-  if(lb){
-   lb.classList.toggle('unlocked',unlocked);
-   lb.textContent=unlocked?'✓ Desbloqueado':'🔒 Sigue los 3 canales para desbloquear';
-  }
+ const fc=document.getElementById('formCard'),lb=document.getElementById('lockBanner'),prog=document.getElementById('gateProgress');
+ if(fc){
+  fc.classList.remove('locked');
+  fc.setAttribute('aria-disabled','false');
+  fc.querySelectorAll('select, #generate').forEach(el=>{el.disabled=false;el.setAttribute('aria-disabled','false')});
  }
- document.querySelectorAll('.glass-banner[data-ch]').forEach(el=>{
-  el.addEventListener('click',()=>{
-   const k=el.dataset.ch;
-   if(!k||channels[k])return;
-   pending={ch:k,openedAt:Date.now()};
-   updateChannelsUI(`⏳ Abriendo ${labels[k]}... regresa cuando termines`);
-  });
- });
- function checkReturn(){
-  if(!pending)return;
-  const elapsed=Date.now()-pending.openedAt,k=pending.ch;
-  pending=null;
-  if(elapsed>=MIN_AWAY_MS){
-   channels[k]=true;
-   updateChannelsUI();
-  }else{
-   updateChannelsUI(`⚠ Visita muy rápida en ${labels[k]}. Abre el perfil, síguenos y regresa.`);
-  }
- }
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReturn()});
- window.addEventListener('focus',checkReturn);
- document.getElementById('generate').addEventListener('click',()=>{if(channels.ig&&channels.yt&&channels.tt)generate()});
- updateChannelsUI();
+ if(lb){lb.classList.add('unlocked');lb.textContent='✓ Generador activo · Android y PC'}
+ if(prog){prog.classList.add('done');prog.textContent='Apoya nuestros 3 canales oficiales para más sensis gratis'}
+ document.getElementById('generate').addEventListener('click',()=>generate());
 
  /* ---------- DETECCIÓN DE NAVEGADOR INTERNO DE TIKTOK ---------- */
  if(/TikTok|BytedanceWebview|musical_ly/i.test(navigator.userAgent)){
