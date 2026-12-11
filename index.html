@@ -156,6 +156,21 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
 .app-card-body{width:100%}
 .install{padding:10px 12px;gap:10px}.install strong{font-size:14px}
 }
+@media(max-width:480px){
+.values{grid-template-columns:repeat(2,1fr);gap:8px}.value{padding:11px 10px}.value strong{font-size:clamp(22px,6vw,28px)}
+.result-actions{flex-direction:column}.secondary{width:100%;min-width:0}
+}
+@media(max-width:380px){
+.mode-switch{grid-template-columns:1fr;gap:8px}
+.step{flex:1 1 100%;min-width:0}
+nav a{font-size:9px;padding:6px 2px}
+}
+@media(max-width:340px){
+.values{grid-template-columns:1fr}
+}
+@media(min-width:1441px){
+.hero{max-width:1240px}main{max-width:1120px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg{display:none!important}.glass-banner .ripple,.glass-hero .ripple{display:none!important}.glass-hero{animation:none!important}.glass-hero::after{display:none!important}.logo-wrap .ring-spin,.logo-wrap .ring-orbit{animation:none!important}.intro-brand,.intro-slogan,.intro-sub{opacity:1!important;transform:none!important}}
 </style>
 </head>
