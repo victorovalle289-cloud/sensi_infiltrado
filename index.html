@@ -274,7 +274,7 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
   <div class="grid" style="margin-top:17px">
    <div class="field wide"><button class="primary" id="generate">GENERAR CONFIGURACIÓN <span class="free-badge">100% GRATIS</span></button></div>
   </div>
-  <div class="result" id="result" aria-live="polite"><div class="result-head"><h3 id="resultTitle">TU CONFIGURACIÓN</h3><span class="pill">PERFIL GENERADO · GRATIS</span></div><div class="values" id="values"></div><div class="sec-title">DPI Y BOTÓN DE DISPARO</div><div class="values fire" id="fireValues"></div><div class="app-card" id="appCard" style="display:none"><div class="app-card-banner"><div class="glass-banner"><img src="assets/logo-toucre.png" alt="Touchscreen Repair — Toucre" width="1024" height="340" loading="lazy"></div></div><div class="app-card-body"><strong>TOUCHSCREEN REPAIR · SOLO ANDROID</strong><small>App de terceros (RedPi Apps) que busca reducir el retraso del toque. Es opcional y su efecto varía según el teléfono.</small><a class="vbtn" href="https://play.google.com/store/apps/details?id=apps.redpi.touchscreenrepair" target="_blank" rel="noopener">DESCARGAR EN GOOGLE PLAY ↗</a></div></div>
+  <div class="result" id="result" aria-live="polite"><div class="result-head"><h3 id="resultTitle">TU CONFIGURACIÓN</h3><span class="pill">PERFIL GENERADO · GRATIS</span></div><div class="values" id="values"></div><div class="sec-title">DPI Y BOTÓN DE DISPARO</div><div class="values fire" id="fireValues"></div><div class="app-card" id="appCard" style="display:none"><div class="app-card-banner"><div class="glass-banner"><img src="assets/logo-toucre.png" alt="Touchscreen Repair — Toucre" width="1024" height="340" loading="lazy"></div></div><div class="app-card-body"><strong>TOUCHSCREEN REPAIR · SOLO ANDROID</strong><small>App de terceros (RedPi Apps) que busca reducir el retraso del toque. Es opcional y su efecto varía según el teléfono.</small><a class="vbtn" href="https://play.google.com/store/apps/details?id=apps.redpi.touchscreenrepair" target="_blank" rel="noopener">DESCARGAR EN GOOGLE PLAY ↗</a></div></div><div class="sec-title">RESPUESTA TÁCTIL MÁS RÁPIDA</div><ul class="feat" id="touch"></ul>
 <div class="result-actions"><button class="secondary" id="copy">COPIAR CONFIGURACIÓN</button><button class="secondary" id="again">GENERAR OTRA VARIANTE · GRATIS</button><button class="secondary" id="resetBtn" type="button">RESTABLECER</button></div><p class="note"><strong>NOTA:</strong> cada generación crea una variante distinta a partir de tus selecciones. Son recomendaciones iniciales: no garantizan tiros a la cabeza ni sustituyen probar en el campo de entrenamiento. <strong>DPI:</strong> es la densidad de pantalla de Android (Opciones de desarrollador). Un DPI más alto agranda la interfaz; no mejora la puntería por sí solo. Anota tu valor original para volver a él si algo se ve mal. En iPhone no existe y se usa el Zoom de pantalla. Los nombres de los menús pueden variar según tu versión del sistema.</p></div>
  </section>
 </main>
@@ -476,6 +476,10 @@ function generatePC(isVariant){
   `<div class="value"><span>SENSIBILIDAD X / Y (${emuName})</span><strong class="sm">X: ${sensX.toFixed(2)} · Y: ${sensY.toFixed(2)}</strong><span class="tag">Editor de controles del emulador</span></div>`+
   `<div class="value"><span>PUNTERO WINDOWS</span><strong class="sm">6 / 11</strong><span class="tag">Precisión mejorada: OFF</span></div>`+
   `<div class="value wide-tile"><span>PANTALLA Y RENDIMIENTO</span><strong class="sm">${document.getElementById('pcRes').selectedOptions[0].text} · ${fps} FPS</strong><span class="tag">Escala máxima del juego: ${max}</span></div>`;
+ document.getElementById('touch').innerHTML=[
+  'Activa el modo de alto rendimiento en Windows (Panel de control > Opciones de energía).',
+  'Usa pantalla completa en el emulador para reducir el input lag del mouse.'
+ ].map(x=>`<li>${x}</li>`).join('');
  document.getElementById('appCard').style.display='none';
  document.getElementById('resultTitle').textContent=emuName+' · PC '+code;
  current=`XH4K_SENSI · MODO PC / EMULADOR ${code}\nEmulador: ${emuName}\nDPI Mouse: ${dpi} DPI\nResolución: ${document.getElementById('pcRes').selectedOptions[0].text} · ${fps} FPS\nEstilo: ${document.getElementById('pcStyle').selectedOptions[0].text}\n${pcNames.map((n,i)=>n+': '+v[i]).join('\n')}\nSensibilidad Emulador: X ${sensX.toFixed(2)} / Y ${sensY.toFixed(2)}\nPuntero Windows: 6/11 (Precisión mejorada OFF)`;
@@ -494,6 +498,18 @@ function generate(isVariant){
  const dpiTxt=r.dpi?r.dpi+' DPI':r.zoom;
  const dpiSub=r.dpi?'Si tu teléfono lo pide como «Ancho mínimo»: '+Math.round(r.w*160/r.dpi)+' dp':'Ajustes > Pantalla y brillo > Zoom de pantalla (si tu modelo lo trae)';
  const ios=isIOS(r.d),fireTxt=r.size+'%'+(f2()>=3?' (izquierdo '+r.sizeL+'%)':'');
+ const touch=ios?[
+  'Quita el protector de pantalla grueso o cámbialo por uno fino: es lo que más le quita respuesta al toque.',
+  'Modo bajo consumo: DESACTIVADO mientras juegas, porque limita el rendimiento.',
+  'Si tu iPhone tiene pantalla de 120 Hz, revisa que «Limitar velocidad de fotogramas» (Ajustes > Accesibilidad > Movimiento) esté desactivado.',
+  'Limpia la pantalla, seca tus dedos, mantén iOS al día y reinicia el iPhone de vez en cuando.'
+ ]:[
+  'Quita el protector de pantalla grueso o cámbialo por uno fino: es lo que más le quita respuesta al toque.',
+  'Pantalla > Frecuencia de actualización: la más alta disponible.',
+  'Desactiva el ahorro de batería mientras juegas, porque limita el rendimiento.',
+  'Si tu teléfono lo trae, activa el modo juego del fabricante (Game Booster, Game Turbo, Game Space...).'
+ ].concat(r.d==='samsung'?['Samsung: Ajustes > Pantalla > Sensibilidad táctil, si usas protector de pantalla.']:[]).concat(['Limpia la pantalla, seca tus dedos, mantén el sistema al día y reinicia el teléfono de vez en cuando.']);
+ document.getElementById('touch').innerHTML=touch.map(x=>`<li>${x}</li>`).join('');
  document.getElementById('appCard').style.display=ios?'none':'flex';
  document.getElementById('fireValues').innerHTML=
   `<div class="value"><span>${dpiLbl}</span><strong>${dpiTxt}</strong><span class="tag">${dpiSub}</span></div>`+
@@ -501,7 +517,7 @@ function generate(isVariant){
   `<div class="value"><span>Opacidad disparo</span><strong>${r.opacity}%</strong></div>`+
   `<div class="value wide-tile"><span>Disposición</span><strong class="sm">${r.layout}</strong><span class="tag">${r.pos}</span></div>`;
  document.getElementById('resultTitle').textContent=dev+' · '+r.prof.n;
- current=`XH4K_SENSI · SENSIBILIDAD SIN LÍMITES ${code}\nPerfil: ${r.prof.n}\nDispositivo: ${dev}\nModo: ${document.getElementById('game').selectedOptions[0].text}\nEstilo: ${document.getElementById('style').selectedOptions[0].text}\n${names.map((n,i)=>n+': '+v[i]).join('\n')}\n${r.dpi?'DPI: '+r.dpi+' (Ancho mínimo ≈ '+Math.round(r.w*160/r.dpi)+' dp)':'Zoom de pantalla (equiv. DPI): '+r.zoom}\nBotón de disparo: ${r.size}%${f2()>=3?' derecho / '+r.sizeL+'% izquierdo':''} · Opacidad ${r.opacity}%\nDisposición: ${r.layout}\nFunciones:\n- ${fl.join('\n- ')}`;
+ current=`XH4K_SENSI · SENSIBILIDAD SIN LÍMITES ${code}\nPerfil: ${r.prof.n}\nDispositivo: ${dev}\nModo: ${document.getElementById('game').selectedOptions[0].text}\nEstilo: ${document.getElementById('style').selectedOptions[0].text}\n${names.map((n,i)=>n+': '+v[i]).join('\n')}\n${r.dpi?'DPI: '+r.dpi+' (Ancho mínimo ≈ '+Math.round(r.w*160/r.dpi)+' dp)':'Zoom de pantalla (equiv. DPI): '+r.zoom}\nBotón de disparo: ${r.size}%${f2()>=3?' derecho / '+r.sizeL+'% izquierdo':''} · Opacidad ${r.opacity}%\nDisposición: ${r.layout}`;
  document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function f2(){return +document.getElementById('fingers').value}
