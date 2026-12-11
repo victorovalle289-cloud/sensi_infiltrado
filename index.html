@@ -175,6 +175,14 @@ nav a{font-size:9px;padding:6px 2px}
 @media(min-width:1441px){
 .hero{max-width:1240px}main{max-width:1120px}
 }
+@keyframes animIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes valReveal{from{opacity:0;transform:translate3d(0,8px,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.brand img{transition:transform .22s ease}
+@media(hover:hover){.brand img:hover{transform:scale(1.06)}.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.card:hover{transform:translate3d(0,-2px,0);border-color:rgba(193,18,31,.45)}}
+.logo-wrap,.blood-title,.tagline{animation:animIn .55s cubic-bezier(.22,.61,.36,1) both}
+.blood-title{animation-delay:.08s}.tagline{animation-delay:.15s}
+.result.show .value{animation:valReveal .32s cubic-bezier(.22,.61,.36,1) both}
+.primary:active,.secondary:active,.mode-btn:active{transform:scale(.97)!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg,body:before,body:after{display:none!important}
 body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55%)!important}
 .values.fire{grid-template-columns:1fr!important}
