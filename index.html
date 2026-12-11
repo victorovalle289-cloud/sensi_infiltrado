@@ -129,7 +129,9 @@ button,a,select{touch-action:manipulation}
 @media(max-width:650px){
 .card,.glass-hero,.glass-banner,.result,.field select{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(14,14,18,.92)!important}
 .music-dock,header{-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
-.bats-bg,body:after{display:none!important}
+.bats-bg,body:before,body:after{display:none!important}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55%)!important}
+.values.fire{grid-template-columns:1fr!important}
 .glass-banner img{mix-blend-mode:normal!important}
 header{position:relative;height:auto;flex-direction:column;align-items:stretch;gap:4px;padding:calc(10px + env(safe-area-inset-top)) calc(62px + env(safe-area-inset-right)) 6px calc(12px + env(safe-area-inset-left))}
 .brand{min-width:0}.brand img{width:36px;height:36px}.brand-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.brand-t span{font-size:8px;letter-spacing:1.8px}
@@ -173,7 +175,9 @@ nav a{font-size:9px;padding:6px 2px}
 @media(min-width:1441px){
 .hero{max-width:1240px}main{max-width:1120px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg,body:after{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.bats-bg,body:before,body:after{display:none!important}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55%)!important}
+.values.fire{grid-template-columns:1fr!important}
 .glass-banner img{mix-blend-mode:normal!important}.glass-banner .ripple,.glass-hero .ripple{display:none!important}.glass-hero{animation:none!important}.glass-hero::after{display:none!important}.logo-wrap .ring-spin,.logo-wrap .ring-orbit{animation:none!important}.intro-brand,.intro-slogan,.intro-sub{opacity:1!important;transform:none!important}}
 </style>
 </head>
