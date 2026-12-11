@@ -191,7 +191,7 @@ nav a{font-size:9px;padding:6px 2px}
 </div>
 <header>
  <div class="brand"><img src="assets/logo.png" alt="Logo de XH4K_SENSI"><div class="brand-t">XH4K_SENSI<span>SENSIBILIDAD SIN LÍMITES</span></div></div>
- <nav><a href="#inicio">INICIO</a><a href="#generador">SENSIBILIDAD</a><a href="#tutoriales">TUTORIALES</a><a href="#redes">CANALES</a></nav>
+ <nav><a href="#inicio">INICIO</a><a href="#generador">SENSIBILIDAD</a><a href="#redes">CANALES</a></nav>
 </header>
 <section class="hero" id="inicio">
  <div class="glass-hero" role="img" aria-label="Banner XH4K_SENSI">
@@ -262,12 +262,6 @@ nav a{font-size:9px;padding:6px 2px}
   <div class="result" id="result" aria-live="polite"><div class="result-head"><h3 id="resultTitle">TU CONFIGURACIÓN</h3><span class="pill">PERFIL GENERADO · GRATIS</span></div><div class="values" id="values"></div><div class="sec-title">DPI Y BOTÓN DE DISPARO</div><div class="values fire" id="fireValues"></div><div class="app-card" id="appCard" style="display:none"><div class="app-card-banner"><div class="glass-banner"><img src="assets/logo-toucre.png" alt="Touchscreen Repair — Toucre" width="1024" height="340" loading="lazy"></div></div><div class="app-card-body"><strong>TOUCHSCREEN REPAIR · SOLO ANDROID</strong><small>App de terceros (RedPi Apps) que busca reducir el retraso del toque. Es opcional y su efecto varía según el teléfono.</small><a class="vbtn" href="https://play.google.com/store/apps/details?id=apps.redpi.touchscreenrepair" target="_blank" rel="noopener">DESCARGAR EN GOOGLE PLAY ↗</a></div></div><div class="sec-title">FUNCIONES DE TU DISPOSITIVO</div><ul class="feat" id="feat"></ul><div class="sec-title" id="platTitle"></div><ul class="feat" id="plat"></ul><div class="sec-title">RESPUESTA TÁCTIL MÁS RÁPIDA</div><ul class="feat" id="touch"></ul>
 <div class="result-actions"><button class="secondary" id="copy">COPIAR CONFIGURACIÓN</button><button class="secondary" id="again">GENERAR OTRA VARIANTE · GRATIS</button><button class="secondary" id="resetBtn" type="button">RESTABLECER</button></div><p class="note"><strong>NOTA:</strong> cada generación crea una variante distinta a partir de tus selecciones. Son recomendaciones iniciales: no garantizan tiros a la cabeza ni sustituyen probar en el campo de entrenamiento. <strong>DPI:</strong> es la densidad de pantalla de Android (Opciones de desarrollador). Un DPI más alto agranda la interfaz; no mejora la puntería por sí solo. Anota tu valor original para volver a él si algo se ve mal. En iPhone no existe y se usa el Zoom de pantalla. Los nombres de los menús pueden variar según tu versión del sistema.</p></div>
  </section>
- <section class="tut" id="tutoriales">
-  <h2 class="section-title">TUTORIALES <span>DE TU DISPOSITIVO</span></h2>
-  <p class="sub" id="tutSub">Elige tu dispositivo para ver cómo configurarlo.</p>
-  <div class="field tut-filter"><label for="tutDevice">VER TUTORIALES DE</label><select id="tutDevice"></select></div>
-  <div class="tut-grid" id="tutGrid"></div>
- </section>
 </main>
 <footer>© 2026 · <b>XH4K_SENSI</b> · SENSIBILIDAD SIN LÍMITES</footer>
 <div class="modal" id="editor"><div class="modal-box card">
@@ -284,7 +278,6 @@ nav a{font-size:9px;padding:6px 2px}
  <div class="ed-btns"><button class="secondary" id="edExport">EXPORTAR tutoriales.js</button><button class="secondary" id="edReset">RESTABLECER</button></div>
 </div></div>
 <div class="install" id="install" role="dialog" aria-label="Instalar app"><img src="assets/icon-192.png" alt=""><div><strong id="insTitle">Instalar XH4K_SENSI</strong><small id="insSub"></small></div><button id="insGo" type="button">INSTALAR</button><button class="x" id="insX" type="button" aria-label="Cerrar">✕</button></div>
-<script src="tutoriales.js"></script>
 <script>
 /* ---------- MURCIÉLAGOS DE FONDO ---------- */
 (()=>{
@@ -583,62 +576,7 @@ document.getElementById('again').addEventListener('click',()=>generate(true));
 document.getElementById('resetBtn').addEventListener('click',()=>{document.getElementById('result').classList.remove('show');variantIdx=0});
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(current);const b=document.getElementById('copy');b.textContent='CONFIGURACIÓN COPIADA';setTimeout(()=>b.textContent='COPIAR CONFIGURACIÓN',1600)}catch(e){alert(current)}});
 
-/* ---------- TUTORIALES ---------- */
-const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'';
-const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:''};
 function isIOS(v){return v==='iphone'||v==='iphone_old'}
-const devOpts=[...document.getElementById('device').options].map(o=>[o.value,o.text]);
-const groupOpts=[['android','Todos los Android'],['ios','Todos los iPhone']];
-const labelOf=v=>(v==='all'?'Todos los dispositivos':(groupOpts.concat(devOpts).find(x=>x[0]===v)||[v,v])[1]);
-const tutDev=document.getElementById('tutDevice'),edDev=document.getElementById('edDevice');
-tutDev.innerHTML='<option value="all">Todos los dispositivos (ver todo)</option>'+groupOpts.concat(devOpts).map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
-edDev.innerHTML='<option value="all">Todos los dispositivos</option>'+groupOpts.concat(devOpts).map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join('');
-let tuts=[],editId=null;
-function loadTuts(){try{const x=localStorage.getItem('sdi_tut');if(x){const a=JSON.parse(x);if(Array.isArray(a))return a}}catch(e){}return JSON.parse(JSON.stringify(window.TUTORIALES||[]))}
-function saveTuts(){try{localStorage.setItem('sdi_tut',JSON.stringify(tuts))}catch(e){alert('No se pudo guardar en este navegador.')}}
-tuts=loadTuts();
-function matchT(t,d){return d==='all'||t.device==='all'||t.device===d||(t.device==='android'&&!isIOS(d))||(t.device==='ios'&&isIOS(d))}
-function renderTuts(){
- const d=tutDev.value,list=tuts.filter(t=>matchT(t,d));
- document.getElementById('tutSub').textContent=list.length?'Elige tu dispositivo para ver cómo configurarlo.':'Todavía no hay tutoriales para este dispositivo. Pronto habrá más.';
- document.getElementById('tutGrid').innerHTML=list.map(t=>{
-  const url=safeUrl(t.video),id=ytId(url);let media='';
-  if(id)media=`<a class="thumb" href="${esc(url)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="Video del tutorial" loading="lazy"><b>▶</b></a>`;
-  else if(url)media=`<a class="vbtn" href="${esc(url)}" target="_blank" rel="noopener">VER VIDEO ↗</a>`;
-  return `<article class="card tcard"><span class="tbadge">${esc(labelOf(t.device))}</span><h3>${esc(t.title)}</h3>${media}<ol>${(t.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></article>`}).join('');
-}
-tutDev.addEventListener('change',renderTuts);
-document.getElementById('device').addEventListener('change',()=>{tutDev.value=document.getElementById('device').value;renderTuts()});
-renderTuts();
-/* ---------- EDITOR ---------- */
-const ed=document.getElementById('editor'),edList=document.getElementById('edList');
-function clearEd(){editId=null;edDev.value='all';['edTitle','edVideo','edSteps'].forEach(i=>document.getElementById(i).value='')}
-function renderEd(){edList.innerHTML=tuts.map(t=>`<div class="ed-row"><div><strong>${esc(t.title)}</strong><small>${esc(labelOf(t.device))}</small></div><button class="secondary" data-e="${esc(t.id)}">EDITAR</button><button class="secondary" data-d="${esc(t.id)}">BORRAR</button></div>`).join('')||'<p class="note">Aún no hay tutoriales.</p>'}
-function openEd(){clearEd();renderEd();ed.classList.add('open')}
-document.getElementById('edClose').addEventListener('click',()=>ed.classList.remove('open'));
-document.getElementById('edNew').addEventListener('click',clearEd);
-document.getElementById('edSave').addEventListener('click',()=>{
- const title=document.getElementById('edTitle').value.trim();if(!title){alert('Escribe un título.');return}
- const t={id:editId||'t'+Date.now(),device:edDev.value,title,video:document.getElementById('edVideo').value.trim(),steps:document.getElementById('edSteps').value.split('\n').map(x=>x.trim()).filter(Boolean)};
- const i=tuts.findIndex(x=>x.id===editId);if(i>=0)tuts[i]=t;else tuts.push(t);
- saveTuts();clearEd();renderEd();renderTuts();
-});
-edList.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.e){const t=tuts.find(x=>x.id===b.dataset.e);if(!t)return;editId=t.id;edDev.value=t.device;document.getElementById('edTitle').value=t.title;document.getElementById('edVideo').value=t.video||'';document.getElementById('edSteps').value=(t.steps||[]).join('\n');document.getElementById('edTitle').scrollIntoView({block:'center'})}
- if(b.dataset.d&&confirm('¿Borrar este tutorial?')){tuts=tuts.filter(x=>x.id!==b.dataset.d);saveTuts();clearEd();renderEd();renderTuts()}
-});
-document.getElementById('edExport').addEventListener('click',()=>{
- const txt='window.TUTORIALES='+JSON.stringify(tuts,null,1)+';\n';
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='tutoriales.js';document.body.appendChild(a);a.click();a.remove();
-});
-document.getElementById('edReset').addEventListener('click',()=>{if(!confirm('Se borrarán los cambios de este navegador y se usará el archivo tutoriales.js. ¿Seguir?'))return;try{localStorage.removeItem('sdi_tut')}catch(e){}tuts=loadTuts();clearEd();renderEd();renderTuts()});
-// Abrir el editor: 5 toques rápidos al logo del encabezado, o entrar con #editor en la dirección
-let _c=0,_t=0;document.querySelector('.brand img').addEventListener('click',()=>{const n=Date.now();_c=n-_t<1500?_c+1:1;_t=n;if(_c>=5){_c=0;openEd()}});
-if(location.hash==='#editor')openEd();
-window.addEventListener('hashchange',()=>{if(location.hash==='#editor')openEd()});
-
 /* ---------- CONTADOR DE VISITAS ---------- */
 // Servicio gratuito y público (Abacus).
 const COUNT_BASE='https://abacus.jasoncameron.dev',COUNT_NS='infiltrado-sensi',COUNT_KEY='visitas';
