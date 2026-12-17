@@ -1,7 +1,8 @@
 {
- "name": "XH4K_SENSI",
- "short_name": "XH4K_SENSI",
- "description": "XH4K_SENSI · Sensibilidad Sin Límites — genera tu sensibilidad de Free Fire gratis para tu dispositivo.",
+ "name": "SENSIBILIDAD",
+ "short_name": "SENSIBILIDAD",
+ "id": "./",
+ "description": "SENSIBILIDAD · Sensibilidad Sin Límites — genera tu sensibilidad de Free Fire gratis para tu dispositivo.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
