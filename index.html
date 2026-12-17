@@ -192,17 +192,13 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
 </head>
 <body>
 <div class="bats-bg" id="batsBg" aria-hidden="true"></div>
-<audio id="bgMusic" src="assets/hove-slowed.mp4" loop preload="metadata"></audio>
+<audio id="bgMusic" src="assets/musica.mp3" loop preload="metadata"></audio>
 <div class="music-dock" id="musicDock" role="region" aria-label="Reproductor de música">
  <button class="sound-btn" id="soundBtn" type="button" aria-label="Reproducir o pausar música" aria-pressed="false" title="Reproducir / Pausar">
   <svg id="soundIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
  </button>
  <button class="sound-btn" id="muteBtn" type="button" aria-label="Silenciar música" aria-pressed="false" title="Silenciar">
   <svg id="muteIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
- </button>
- <button class="track-btn" id="trackBtn" type="button" title="Cambiar música">
-  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span id="trackName">HOVE (SLOWED)</span>
  </button>
 </div>
 <header>
@@ -313,20 +309,15 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
  box.appendChild(frag);
 })();
 
-/* ---------- MÚSICA DE FONDO (2 PISTAS) Y EFECTOS DE SONIDO ---------- */
+/* ---------- MÚSICA DE FONDO ORIGINAL ---------- */
 (()=>{
- const TRACKS=[
-  {src:'assets/hove-slowed.mp4',name:'HOVE (SLOWED)'},
-  {src:'assets/ddux-alt.mp4',name:'INFILTRADO ALT'}
- ];
- const audio=document.getElementById('bgMusic'),dock=document.getElementById('musicDock'),btn=document.getElementById('soundBtn'),icon=document.getElementById('soundIcon'),muteBtn=document.getElementById('muteBtn'),muteIcon=document.getElementById('muteIcon'),trackBtn=document.getElementById('trackBtn'),trackName=document.getElementById('trackName');
- if(!audio||!btn||!icon||!muteBtn||!trackBtn)return;
+ const audio=document.getElementById('bgMusic'),dock=document.getElementById('musicDock'),btn=document.getElementById('soundBtn'),icon=document.getElementById('soundIcon'),muteBtn=document.getElementById('muteBtn'),muteIcon=document.getElementById('muteIcon');
+ if(!audio||!btn||!icon||!muteBtn)return;
  const PLAY_SVG='<path d="M8 5v14l11-7z"/>',PAUSE_SVG='<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
  const VOL_ON='<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
  const VOL_OFF='<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/>';
- let idx=0;try{const s=parseInt(localStorage.getItem('xh4k_track_v1'),10);if(s===0||s===1)idx=s}catch(e){}
  let playing=false,muted=false,userPaused=false;
- audio.src=TRACKS[idx].src;audio.volume=0.42;
+ audio.volume=0.4;
  function syncUI(){
   dock.classList.toggle('playing',playing&&!muted);
   btn.classList.toggle('on',playing);
@@ -335,7 +326,6 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
   muteBtn.classList.toggle('on',muted);
   muteBtn.setAttribute('aria-pressed',muted?'true':'false');
   muteIcon.innerHTML=muted?VOL_OFF:VOL_ON;
-  trackName.textContent=TRACKS[idx].name;
  }
  async function playSafe(){
   try{await audio.play();playing=true;syncUI()}catch(e){}
@@ -354,19 +344,6 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
  });
  muteBtn.addEventListener('click',()=>{
   muted=!muted;audio.muted=muted;syncUI();
- });
- trackBtn.addEventListener('click',async()=>{
-  const wasPlaying=playing;
-  audio.pause();audio.currentTime=0;
-  idx=(idx+1)%TRACKS.length;
-  try{localStorage.setItem('xh4k_track_v1',String(idx))}catch(e){}
-  audio.src=TRACKS[idx].src;
-  audio.volume=0;
-  syncUI();
-  if(wasPlaying){
-   await playSafe();
-   let v=0;const fade=setInterval(()=>{v=Math.min(0.42,v+0.06);audio.volume=v;if(v>=0.42)clearInterval(fade)},40);
-  }else{audio.volume=0.42}
  });
  syncUI();
 })();
