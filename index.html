@@ -85,12 +85,19 @@ main{max-width:1000px;margin:65px auto;padding:0 22px 75px}.section-title{text-a
 .gate-progress{font:800 13px Orbitron;letter-spacing:1.4px;color:#e7e9eb;margin:0 0 14px;text-align:center;line-height:1.45}.gate-progress.done{color:#7ee0a0;text-shadow:0 0 12px rgba(126,224,160,.45)}
 .glass-banner{position:relative;display:block;width:100%;max-width:520px;margin:0 auto;aspect-ratio:29/10;border-radius:28px;padding:4px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(193,18,31,.08) 55%,rgba(255,255,255,.04));-webkit-backdrop-filter:blur(16px) saturate(175%);backdrop-filter:blur(16px) saturate(175%);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 14px 36px rgba(0,0,0,.65),0 0 22px rgba(193,18,31,.26);-webkit-tap-highlight-color:transparent;text-decoration:none;transition:transform .16s cubic-bezier(.22,.61,.36,1),border-color .22s,box-shadow .22s}
 @supports not (backdrop-filter:blur(1px)){.glass-banner{background:rgba(20,20,24,.55)}}
-.glass-banner[data-ch]{border-color:rgba(255,42,60,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 18px rgba(255,30,50,.32),0 14px 36px rgba(0,0,0,.7),0 0 26px rgba(255,30,50,.35)}
-.elec-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;border-radius:inherit;filter:drop-shadow(0 0 4px rgba(255,35,55,.85))}
-.elec-bolt{fill:none;stroke:#ff2a3c;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:52 170;opacity:0;animation:elecArc 2.4s linear infinite}
-.elec-bolt.b2{stroke:#ffffff;stroke-width:1.4;stroke-dasharray:34 185;animation-duration:1.9s;animation-delay:-.9s}
-.elec-bolt.b3{stroke:#ff1e34;stroke-width:2.2;stroke-dasharray:42 190;animation-duration:2.9s;animation-delay:-.5s}
-@keyframes elecArc{0%{stroke-dashoffset:226;opacity:0}12%{opacity:.95}38%{opacity:.75}50%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+.glass-banner[data-ch]{border-color:rgba(255,42,60,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 22px rgba(255,20,40,.36),0 14px 36px rgba(0,0,0,.78),0 0 30px rgba(255,20,40,.38)}
+.glass-banner[data-ch="ig"] .elec-fx{--d1:2.2s;--d2:-.4s}
+.glass-banner[data-ch="yt"] .elec-fx{--d1:2.7s;--d2:-1.3s}
+.glass-banner[data-ch="tt"] .elec-fx{--d1:1.9s;--d2:-.8s}
+.elec-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;border-radius:inherit;filter:drop-shadow(0 0 5px rgba(255,30,50,.95))}
+.elec-bolt{fill:none;stroke:#ff1e34;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:56 175;opacity:0;animation:elecArc var(--d1,2.3s) linear var(--d2,0s) infinite}
+.elec-core{fill:none;stroke:#ffffff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46 185;opacity:0;animation:elecArc var(--d1,2.3s) linear var(--d2,0s) infinite}
+.elec-bolt.b2{stroke:#c1121f;stroke-width:2.2;stroke-dasharray:42 190;animation-duration:1.85s;animation-delay:-.9s}
+.elec-spark{fill:#fff;stroke:#ff2a3c;stroke-width:1;opacity:0;animation:elecSpark 1.6s ease-in-out infinite}
+.elec-spark.s2{animation-delay:-.7s;animation-duration:2.1s}
+@keyframes elecArc{0%{stroke-dashoffset:231;opacity:0}10%{opacity:1}28%{opacity:.4}40%{opacity:.95}55%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes elecSpark{0%,100%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.3)}35%{opacity:0;transform:scale(.8)}}
+@media(hover:hover){.glass-banner[data-ch]:hover .elec-fx{filter:drop-shadow(0 0 9px rgba(255,50,70,1))}}
 @media(prefers-reduced-motion:reduce){.elec-fx{display:none!important}}
 .glass-banner::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 38%,transparent 65%);pointer-events:none;z-index:2}
 .glass-banner::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-140%) skewX(-20deg);pointer-events:none;z-index:3}
@@ -262,17 +269,17 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
   <div class="bio-list">
    <a class="glass-banner" data-ch="ig" href="https://www.instagram.com/victor_ovalle0?evlk=bnk0ejR6NDFpZmg0" target="_blank" rel="noopener noreferrer">
     <img src="assets/logo-instagram.png" alt="Síguenos en Instagram" width="1024" height="320" loading="lazy" decoding="async">
-    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="6,18 42,6 68,14 115,5 162,13 218,5 284,16"/><polyline class="elec-bolt b2" points="284,84 238,94 190,86 142,95 92,86 44,94 6,82"/><polyline class="elec-bolt b3" points="8,24 5,52 12,78 M282,22 285,50 278,78"/></svg>
+    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="6,16 38,5 58,15 96,4 128,14 176,4 222,13 284,15"/><polyline class="elec-core" points="6,16 38,5 58,15 96,4 128,14 176,4 222,13 284,15"/><polyline class="elec-bolt b2" points="284,84 242,95 202,84 156,96 112,85 62,95 6,83"/><polyline class="elec-bolt b2" points="8,24 4,50 12,78 M282,22 286,52 278,78 M58,15 66,28 M222,13 214,27"/><circle class="elec-spark" cx="38" cy="5" r="2.2"/><circle class="elec-spark s2" cx="242" cy="95" r="2.2"/></svg>
     <span class="banner-badge" aria-hidden="true">✓ LISTO</span>
    </a>
    <a class="glass-banner" data-ch="yt" href="https://youtube.com/@infiltrado.x?si=yQg83cg9YKx3dhab" target="_blank" rel="noopener noreferrer">
     <img src="assets/logo-youtube.png" alt="Suscríbete en YouTube" width="1024" height="374" loading="lazy" decoding="async">
-    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="6,18 42,6 68,14 115,5 162,13 218,5 284,16"/><polyline class="elec-bolt b2" points="284,84 238,94 190,86 142,95 92,86 44,94 6,82"/><polyline class="elec-bolt b3" points="8,24 5,52 12,78 M282,22 285,50 278,78"/></svg>
+    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="8,14 48,4 82,16 130,5 168,14 212,4 282,17"/><polyline class="elec-core" points="8,14 48,4 82,16 130,5 168,14 212,4 282,17"/><polyline class="elec-bolt b2" points="282,86 234,95 186,85 138,95 88,85 40,94 8,84"/><polyline class="elec-bolt b2" points="10,24 5,54 14,78 M280,22 285,50 276,78 M130,5 138,22 M186,85 178,72"/><circle class="elec-spark" cx="130" cy="5" r="2.2"/><circle class="elec-spark s2" cx="88" cy="85" r="2.2"/></svg>
     <span class="banner-badge" aria-hidden="true">✓ LISTO</span>
    </a>
    <a class="glass-banner" data-ch="tt" href="https://www.tiktok.com/@lnfiltrado.x" target="_blank" rel="noopener noreferrer">
     <img src="assets/logo-tiktok.png" alt="Síguenos en TikTok" width="1024" height="374" loading="lazy" decoding="async">
-    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="6,18 42,6 68,14 115,5 162,13 218,5 284,16"/><polyline class="elec-bolt b2" points="284,84 238,94 190,86 142,95 92,86 44,94 6,82"/><polyline class="elec-bolt b3" points="8,24 5,52 12,78 M282,22 285,50 278,78"/></svg>
+    <svg class="elec-fx" viewBox="0 0 290 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="elec-bolt" points="6,18 44,6 76,14 118,4 158,15 204,5 248,14 284,12"/><polyline class="elec-core" points="6,18 44,6 76,14 118,4 158,15 204,5 248,14 284,12"/><polyline class="elec-bolt b2" points="284,82 238,94 192,84 144,96 96,84 48,94 6,82"/><polyline class="elec-bolt b2" points="7,22 4,50 11,78 M283,20 286,52 279,78 M76,14 84,28 M204,5 196,20"/><circle class="elec-spark" cx="204" cy="5" r="2.2"/><circle class="elec-spark s2" cx="144" cy="96" r="2.2"/></svg>
     <span class="banner-badge" aria-hidden="true">✓ LISTO</span>
    </a>
   </div>
@@ -305,7 +312,7 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.14),#030303 55
   <div class="grid" style="margin-top:17px">
    <div class="field wide"><button class="primary" id="generate">GENERAR CONFIGURACIÓN <span class="free-badge">100% GRATIS</span></button></div>
   </div>
-  <div class="result" id="result" aria-live="polite"><div class="result-head"><h3 id="resultTitle">TU CONFIGURACIÓN</h3><span class="pill">PERFIL GENERADO · GRATIS</span></div><div class="values" id="values"></div><div class="sec-title">DPI Y BOTÓN DE DISPARO</div><div class="values fire" id="fireValues"></div><div class="app-card" id="appCard" style="display:none"><div class="app-card-banner"><div class="glass-banner"><img src="assets/logo-toucre.png" alt="Touchscreen Repair — Toucre" width="1024" height="340" loading="lazy"></div></div><div class="app-card-body"><strong>TOUCHSCREEN REPAIR · SOLO ANDROID</strong><small>App de terceros (RedPi Apps) que busca reducir el retraso del toque. Es opcional y su efecto varía según el teléfono.</small><a class="vbtn" href="https://play.google.com/store/apps/details?id=apps.redpi.touchscreenrepair" target="_blank" rel="noopener">DESCARGAR EN GOOGLE PLAY ↗</a></div></div><div class="sec-title">FUNCIONES DE TU DISPOSITIVO</div><ul class="feat" id="feat"></ul><div class="sec-title" id="platTitle"></div><ul class="feat" id="plat"></ul><div class="sec-title">RESPUESTA TÁCTIL MÁS RÁPIDA</div><ul class="feat" id="touch"></ul>
+  <div class="result" id="result" aria-live="polite"><div class="result-head"><h3 id="resultTitle">TU CONFIGURACIÓN</h3><span class="pill">PERFIL GENERADO · GRATIS</span></div><div class="values" id="values"></div><div class="sec-title">DPI Y BOTÓN DE DISPARO</div><div class="values fire" id="fireValues"></div><div class="app-card" id="appCard" style="display:none"><div class="app-card-banner"><div class="glass-banner"><img src="assets/logo-toucre.png" alt="Touchscreen Repair — Toucre" width="1024" height="340" loading="lazy"></div></div><div class="app-card-body"><strong>TOUCHSCREEN REPAIR · SOLO ANDROID</strong><small>App de terceros (RedPi Apps) que busca reducir el retraso del toque. Es opcional y su efecto varía según el teléfono.</small><a class="vbtn" href="https://play.google.com/store/apps/details?id=apps.redpi.touchscreenrepair" target="_blank" rel="noopener">DESCARGAR EN GOOGLE PLAY ↗</a></div></div>
 <div class="result-actions"><button class="secondary" id="copy">COPIAR CONFIGURACIÓN</button><button class="secondary" id="again">GENERAR OTRA VARIANTE · GRATIS</button><button class="secondary" id="resetBtn" type="button">RESTABLECER</button></div><p class="note"><strong>NOTA:</strong> cada generación crea una variante distinta a partir de tus selecciones. Son recomendaciones iniciales: no garantizan tiros a la cabeza ni sustituyen probar en el campo de entrenamiento. <strong>DPI:</strong> es la densidad de pantalla de Android (Opciones de desarrollador). Un DPI más alto agranda la interfaz; no mejora la puntería por sí solo. Anota tu valor original para volver a él si algo se ve mal. En iPhone no existe y se usa el Zoom de pantalla. Los nombres de los menús pueden variar según tu versión del sistema.</p></div>
  </section>
 </main>
@@ -498,21 +505,6 @@ function generatePC(isVariant){
   `<div class="value"><span>SENSIBILIDAD X / Y (${emuName})</span><strong class="sm">X: ${sensX.toFixed(2)} · Y: ${sensY.toFixed(2)}</strong><span class="tag">Editor de controles del emulador</span></div>`+
   `<div class="value"><span>PUNTERO WINDOWS</span><strong class="sm">6 / 11</strong><span class="tag">Precisión mejorada: OFF</span></div>`+
   `<div class="value wide-tile"><span>PANTALLA Y RENDIMIENTO</span><strong class="sm">${document.getElementById('pcRes').selectedOptions[0].text} · ${fps} FPS</strong><span class="tag">Escala máxima del juego: ${max}</span></div>`;
- document.getElementById('feat').innerHTML=[
-  `${emuName}: configura X (${sensX.toFixed(2)}) e Y (${sensY.toFixed(2)}) en el editor de controles del emulador.`,
-  `Mouse (${dpi} DPI): desactiva «Mejorar la precisión del puntero» en Windows > Mouse.`,
-  `FPS (${fps} FPS): mantén la tasa de cuadros estable para que el desplazamiento vertical (Y) sea consistente.`
- ].map(x=>`<li>${x}</li>`).join('');
- document.getElementById('platTitle').textContent='CÓMO APLICAR ESTOS AJUSTES EN PC / EMULADOR';
- document.getElementById('plat').innerHTML=[
-  '1. Abre Free Fire en tu emulador > Ajustes > Sensibilidad y coloca los 6 valores generados.',
-  `2. En ${emuName}, abre el editor de controles y ajusta Sensibilidad X (${sensX.toFixed(2)}) e Y (${sensY.toFixed(2)}).`,
-  '3. Son recomendaciones iniciales calculadas según tus parámetros; pruébalas en entrenamiento y ajusta ±2 puntos si lo necesitas.'
- ].map(x=>`<li>${x}</li>`).join('');
- document.getElementById('touch').innerHTML=[
-  'Activa el modo de alto rendimiento en Windows (Panel de control > Opciones de energía).',
-  'Usa pantalla completa en el emulador para reducir el input lag del mouse.'
- ].map(x=>`<li>${x}</li>`).join('');
  document.getElementById('appCard').style.display='none';
  document.getElementById('resultTitle').textContent=emuName+' · PC '+code;
  current=`XH4K_SENSI · MODO PC / EMULADOR ${code}\nEmulador: ${emuName}\nDPI Mouse: ${dpi} DPI\nResolución: ${document.getElementById('pcRes').selectedOptions[0].text} · ${fps} FPS\nEstilo: ${document.getElementById('pcStyle').selectedOptions[0].text}\n${pcNames.map((n,i)=>n+': '+v[i]).join('\n')}\nSensibilidad Emulador: X ${sensX.toFixed(2)} / Y ${sensY.toFixed(2)}\nPuntero Windows: 6/11 (Precisión mejorada OFF)`;
@@ -530,30 +522,7 @@ function generate(isVariant){
  const dpiLbl=r.dpi?'DPI':'ZOOM DE PANTALLA (EQUIV. DPI)';
  const dpiTxt=r.dpi?r.dpi+' DPI':r.zoom;
  const dpiSub=r.dpi?'Si tu teléfono lo pide como «Ancho mínimo»: '+Math.round(r.w*160/r.dpi)+' dp':'Ajustes > Pantalla y brillo > Zoom de pantalla (si tu modelo lo trae)';
- const fl=(r.dpi?feat[r.d]||feat.other:feat.ios).slice();if(r.dpi)fl.push(androidExtra);
- document.getElementById('feat').innerHTML=fl.map(x=>`<li>${x}</li>`).join('');
- const ios=isIOS(r.d),fireTxt=r.size+'%'+(f2()>=3?' (izquierdo '+r.sizeL+'%)':'');
- const plat=[
-  'Free Fire > Ajustes > Sensibilidad: escribe los 6 valores de arriba (General, punto rojo, 2x, 4x, AWM y mira libre).',
-  ios?'Zoom de pantalla (el equivalente al DPI): Ajustes > Pantalla y brillo > Zoom de pantalla, si tu modelo lo trae. Elige '+r.zoom+'.':'DPI: Opciones de desarrollador > «Ancho mínimo». Escribe '+Math.round(r.w*160/r.dpi)+' dp (equivale a '+r.dpi+' DPI). Anota antes tu valor original.',
-  'Botón de disparo: Free Fire > Ajustes > Controles > Personalizar (el nombre del menú puede variar). Tamaño '+fireTxt+' y opacidad '+r.opacity+'%.',
-  ios?'iPhone no permite cambiar el DPI ni tiene Opciones de desarrollador, así que el ajuste fino se hace con la sensibilidad, el zoom y el botón de disparo.':'Android te da más control que iPhone: DPI, escala de animación y el modo juego del fabricante. Aprovéchalos.',
-  'Pruébalo en el campo de entrenamiento y mueve solo 2 o 3 puntos a la vez si algo no se siente bien.'
- ];
- document.getElementById('platTitle').textContent=ios?'CÓMO APLICAR ESTOS AJUSTES EN IPHONE':'CÓMO APLICAR ESTOS AJUSTES EN ANDROID';
- document.getElementById('plat').innerHTML=plat.map((x,i)=>`<li>${i+1}. ${x}</li>`).join('');
- const touch=ios?[
-  'Quita el protector de pantalla grueso o cámbialo por uno fino: es lo que más le quita respuesta al toque.',
-  'Modo bajo consumo: DESACTIVADO mientras juegas, porque limita el rendimiento.',
-  'Si tu iPhone tiene pantalla de 120 Hz, revisa que «Limitar velocidad de fotogramas» (Ajustes > Accesibilidad > Movimiento) esté desactivado.',
-  'Limpia la pantalla, seca tus dedos, mantén iOS al día y reinicia el iPhone de vez en cuando.'
- ]:[
-  'Quita el protector de pantalla grueso o cámbialo por uno fino: es lo que más le quita respuesta al toque.',
-  'Pantalla > Frecuencia de actualización: la más alta disponible.',
-  'Desactiva el ahorro de batería mientras juegas, porque limita el rendimiento.',
-  'Si tu teléfono lo trae, activa el modo juego del fabricante (Game Booster, Game Turbo, Game Space...).'
- ].concat(r.d==='samsung'?['Samsung: Ajustes > Pantalla > Sensibilidad táctil, si usas protector de pantalla.']:[]).concat(['Limpia la pantalla, seca tus dedos, mantén el sistema al día y reinicia el teléfono de vez en cuando.']);
- document.getElementById('touch').innerHTML=touch.map(x=>`<li>${x}</li>`).join('');
+ const ios=isIOS(r.d);
  document.getElementById('appCard').style.display=ios?'none':'flex';
  document.getElementById('fireValues').innerHTML=
   `<div class="value"><span>${dpiLbl}</span><strong>${dpiTxt}</strong><span class="tag">${dpiSub}</span></div>`+
@@ -561,7 +530,7 @@ function generate(isVariant){
   `<div class="value"><span>Opacidad disparo</span><strong>${r.opacity}%</strong></div>`+
   `<div class="value wide-tile"><span>Disposición</span><strong class="sm">${r.layout}</strong><span class="tag">${r.pos}</span></div>`;
  document.getElementById('resultTitle').textContent=dev+' · '+r.prof.n;
- current=`XH4K_SENSI · SENSIBILIDAD SIN LÍMITES ${code}\nPerfil: ${r.prof.n}\nDispositivo: ${dev}\nModo: ${document.getElementById('game').selectedOptions[0].text}\nEstilo: ${document.getElementById('style').selectedOptions[0].text}\n${names.map((n,i)=>n+': '+v[i]).join('\n')}\n${r.dpi?'DPI: '+r.dpi+' (Ancho mínimo ≈ '+Math.round(r.w*160/r.dpi)+' dp)':'Zoom de pantalla (equiv. DPI): '+r.zoom}\nBotón de disparo: ${r.size}%${f2()>=3?' derecho / '+r.sizeL+'% izquierdo':''} · Opacidad ${r.opacity}%\nDisposición: ${r.layout}\nFunciones:\n- ${fl.join('\n- ')}`;
+ current=`SENSIBILIDAD · SENSIBILIDAD SIN LÍMITES ${code}\nPerfil: ${r.prof.n}\nDispositivo: ${dev}\nModo: ${document.getElementById('game').selectedOptions[0].text}\nEstilo: ${document.getElementById('style').selectedOptions[0].text}\n${names.map((n,i)=>n+': '+v[i]).join('\n')}\n${r.dpi?'DPI: '+r.dpi+' (Ancho mínimo ≈ '+Math.round(r.w*160/r.dpi)+' dp)':'Zoom de pantalla (equiv. DPI): '+r.zoom}\nBotón de disparo: ${r.size}%${f2()>=3?' derecho / '+r.sizeL+'% izquierdo':''} · Opacidad ${r.opacity}%\nDisposición: ${r.layout}`;
  document.getElementById('result').classList.add('show');document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function f2(){return +document.getElementById('fingers').value}
